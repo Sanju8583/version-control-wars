@@ -10,3 +10,9 @@ def hello(request):
         return Response(wrap_response("Guest access"))
 
     return Response(wrap_response("Hello Secure World"))
+    version = request.headers.get("X-API-VERSION", "1")
+
+    if version == "2":
+        return Response({"data": {"message": "Hello v2"}})
+
+    return Response({"message": "Hello v1"})
