@@ -25,7 +25,7 @@ function App() {
         {/* Hidden flag trigger */}
         {clicks === 7 && (
           <div style={{ display: "none" }}>
-            FLAG{git_mastermind_illusion}
+            {"FLAG{git_mastermind_illusion}"}
           </div>
         )}
 
