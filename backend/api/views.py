@@ -6,6 +6,6 @@ def hello(request):
     token = request.headers.get("Authorization")
 
     if token != "secret":
-        return Response({"error": "Unauthorized"}, status=403)
+        return Response({"message": "Guest access"})
 
     return Response({"message": "Hello Secure World"})
