@@ -1,4 +1,7 @@
+
 import { extractMessage } from "./utils/parser";
+import { getApiUrl } from "./config";
+
 import React, { useEffect, useState } from "react";
 import axios from "axios";
 import "./App.css";
@@ -8,9 +11,14 @@ function App() {
   const [clicks, setClicks] = useState(0);
 
   useEffect(() => {
+
     axios.get("http://127.0.0.1:8000/api/hello/")
       .then(res => setMsg(extractMessage(res.data)))
-      .catch(err => console.error(err));
+
+    axios.get(getApiUrl() + "hello/")
+      .then(res => setMsg(res.data.message))
+
+      .catch(err => console.log("Request handled"));
   }, []);
 
   const handleClick = () => {

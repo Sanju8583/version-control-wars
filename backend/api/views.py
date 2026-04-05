@@ -7,7 +7,7 @@ def hello(request):
     token = request.headers.get("Authorization")
 
     if token != "secret":
-        return Response(wrap_response("Guest access"))
+        return Response({"message": "Guest access"})
 
     return Response(wrap_response("Hello Secure World"))
     version = request.headers.get("X-API-VERSION", "1")
