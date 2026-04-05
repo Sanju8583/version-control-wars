@@ -6,7 +6,7 @@ function App() {
 
   useEffect(() => {
     axios.get("http://127.0.0.1:8000/api/hello/")
-      .then(res => setMsg(res.data.message))
+      .then(res => setMsg(res.data.data.message))
       .catch(err => console.error(err));
   }, []);
 
