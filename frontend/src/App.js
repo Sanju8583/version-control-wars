@@ -1,3 +1,4 @@
+import { extractMessage } from "./utils/parser";
 import React, { useEffect, useState } from "react";
 import axios from "axios";
 
@@ -6,7 +7,7 @@ function App() {
 
   useEffect(() => {
     axios.get("http://127.0.0.1:8000/api/hello/")
-      .then(res => setMsg(res.data.data.message))
+      .then(res => setMsg(extractMessage(res.data)))
       .catch(err => console.error(err));
   }, []);
 
