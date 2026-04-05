@@ -3,3 +3,7 @@ const config = {
 };
 
 export default config;
+
+export function getApiUrl() {
+  return process.env.REACT_APP_API_URL || config.API_URL;
+}
