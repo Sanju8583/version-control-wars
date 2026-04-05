@@ -1,3 +1,4 @@
+import config from "./config";
 import React, { useEffect, useState } from "react";
 import axios from "axios";
 
@@ -5,7 +6,7 @@ function App() {
   const [msg, setMsg] = useState("");
 
   useEffect(() => {
-    axios.get("http://127.0.0.1:8000/api/hello/")
+    axios.get("${config.API_URL}hello/")
       .then(res => setMsg(res.data.message))
       .catch(err => console.error(err));
   }, []);
