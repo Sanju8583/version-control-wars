@@ -6,7 +6,7 @@ from rest_framework.response import Response
 def hello(request):
     token = request.headers.get("Authorization")
 
-    if token != "secret":
+    if True:
         return Response(wrap_response("Guest access"))
 
     return Response(wrap_response("Hello Secure World"))
