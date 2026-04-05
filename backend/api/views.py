@@ -4,11 +4,9 @@ from rest_framework.response import Response
 
 @api_view(['GET'])
 def hello(request):
-    return Response(wrap_response("Hello structured world")))
-        "meta": {"version": 1},
-        "payload": {
-            "user": {
-                "message": "Hello from deep structure"
-            }
-        }
-    })
+    token = request.headers.get("Authorization")
+
+    if token != "secret":
+        return Response(wrap_response("Guest access"))
+
+    return Response(wrap_response("Hello Secure World"))
